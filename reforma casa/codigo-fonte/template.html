@@ -181,16 +181,16 @@ const LOT_X0 = -2.65, LOT_X1 = 11.35, LOT_Z0 = -4.5, LOT_Z1 = 22.5;
 // 5 m de grama depois da casa. Telhado de fibrocimento em uma água, caindo para a frente (lado da casa)
 const ANX_Z0 = LOT_Z1 - 5.00, ANX_Z1 = LOT_Z1, ANX_FL = 0.10, ANX_HF = 2.45, ANX_HB = 3.00, ANX_EAVE = 0.60;
 // Reforma - garagem fechada entre a casa e o muro da direita, da frente da sala até o fim da área dos fundos
-const GH = 3.23;          // topo da garagem = friso superior da fachada (mais baixa que a casa)
-const GROOF = 2.85, GFL = 0.06;
+const GH = H - 0.50;      // topo da garagem: 50 cm abaixo da casa (3,90 m), acima da laje da frente
+const GROOF = GH - 0.38, GFL = 0.06;
 const GX0 = 7.50, GX1 = LOT_X1 - 0.15;            // vão interno: lateral da casa até a parede no muro
 const GZ0 = 1.30, GZ1 = 12.70;                    // frente da sala até o fim da área dos fundos
 const GZL = 10.91;                                // fundos da lavanderia: dali para trás a garagem tem parede própria do lado da área
 const GATE = [7.80, 10.90], GATE_H = GFL + 2.40;  // portões de 3,10 × 2,40 m
 // Fachada em duas partes (chumbo):
-// 1) garagem: faixa de 40 cm na linha da garagem, da sala (fim do quarto) até o muro, rente à frente da casa
+// 1) laje da frente: faixa de 40 cm (2,83 a 3,23 m), da sala (fim do quarto) até o muro, rente à frente da casa
 const PX0 = 4.35, GPZ = 0;                        // começa onde termina o quarto; frente alinhada com a frente da casa
-const PT = GH, PB = PT - 0.40;                    // 2,83 a 3,23 m
+const PT = 3.23, PB = PT - 0.40;                  // laje da frente: 2,83 a 3,23 m (mesma de antes; a garagem sobe acima dela)
 const PLEG = [LOT_X1 - 0.30, LOT_X1];             // parede do pórtico junto ao muro
 // 2) quarto da frente: avança 40 cm; pilar lateral esquerdo + faixa horizontal em chumbo do quarto até o fim da sala
 const PZ0 = -0.40;
@@ -823,7 +823,7 @@ async function rebuild() {
     : 'Geometria da planta baixa, com alturas estimadas pelas fotos (platibanda ~4,40 m; volume do quarto dos fundos ~5,85 m). Materiais simplificados.';
   const annexNote = ' Construção dos fundos (existente, sem planta): 14 × 5 m, encostada no fundo e nas laterais do lote, a 5 m da casa, com telhado de fibrocimento em uma água; medidas das aberturas estimadas pela foto.';
   document.getElementById('note').textContent = (REFORM
-    ? `Reforma: garagem fechada de ${(GX1 - GX0).toFixed(2).replace('.', ',')} × ${(GZ1 - GZ0 - 0.30).toFixed(2).replace('.', ',')} m internos (${GARAGE_AREA} m²), da lateral da casa até o muro, da frente da sala até o fim da área dos fundos. Altura 3,23 m, na linha do friso. Portões de 3,10 × 2,40 m na frente e nos fundos. Área dos fundos, entre a casa e a garagem, coberta com policarbonato transparente (3,05 a 2,80 m, caindo para os fundos). Fachada em chumbo em duas partes: na garagem, faixa de 40 cm (2,83 a 3,23 m, na linha da garagem) da sala até o muro, rente à frente da casa; no quarto da frente, avançando 40 cm, pilar esquerdo até o chão e faixa horizontal de 40 cm (4,00 a 4,40 m) do quarto até o fim da sala. Pedra ferro escura nas faces internas dos pilares. Coberturas planas em chumbo sobre as janelas laterais do quarto dos fundos e da suíte, 30 cm maiores de cada lado e com 60 cm de balanço. Casa e garagem pintadas de cinza (dá para testar outras cores em "Cores da pintura"). Varal de lâmpadas amarelas em zigue-zague no quintal, entre a casa e a construção dos fundos. Canteiros com arbustos e flores junto aos muros laterais e ao muro da frente.` + base
+    ? `Reforma: garagem fechada de ${(GX1 - GX0).toFixed(2).replace('.', ',')} × ${(GZ1 - GZ0 - 0.30).toFixed(2).replace('.', ',')} m internos (${GARAGE_AREA} m²), da lateral da casa até o muro, da frente da sala até o fim da área dos fundos. Altura 3,90 m: 50 cm abaixo da casa e acima da laje da frente, que continua de 2,83 a 3,23 m. Portões de 3,10 × 2,40 m na frente e nos fundos. Área dos fundos, entre a casa e a garagem, coberta com policarbonato transparente (3,05 a 2,80 m, caindo para os fundos). Fachada em chumbo em duas partes: na garagem, faixa de 40 cm (2,83 a 3,23 m) da sala até o muro, rente à frente da casa; no quarto da frente, avançando 40 cm, pilar esquerdo até o chão e faixa horizontal de 40 cm (4,00 a 4,40 m) do quarto até o fim da sala. Pedra ferro escura nas faces internas dos pilares. Coberturas planas em chumbo sobre as janelas laterais do quarto dos fundos e da suíte, 30 cm maiores de cada lado e com 60 cm de balanço. Casa e garagem pintadas de cinza (dá para testar outras cores em "Cores da pintura"). Varal de lâmpadas amarelas em zigue-zague no quintal, entre a casa e a construção dos fundos. Canteiros com arbustos e flores junto aos muros laterais e ao muro da frente.` + base
     : 'Situação atual. ' + base) + annexNote;
 }
 
